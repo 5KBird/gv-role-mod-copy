@@ -101,6 +101,12 @@ public class Lecturer : RoleData
 					" of a ",
 					TextHelper.truthfulRole,
 					"."
+				})),
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
+				{
+					"I will never ",
+					Keywords.ANNOUNCE.toString(),
+					" 1 unless I have no other possibility."
 				}))
 			};
 		}
@@ -128,25 +134,31 @@ public class Lecturer : RoleData
 	// Token: 0x06003D07 RID: 15623 RVA: 0x000C2DC0 File Offset: 0x000C0FC0
 	public override string generateInfoString(CaseSnapshot _snap)
 	{
+		List<int> pool_announcements = new List<int>();
 		if (base.has_bad_info)
 		{
-			List<RoleData> list = (from _r in _snap.board.getRolesInPlay().Values
+			pool_announcements = (from _r in _snap.board.getRolesInPlay().Values
 			where !_r.has_bad_info
-			select _r).ToList<RoleData>();
-			if (list.Count > 0)
-			{
-				this.announced_address = list.getRandomElementFromList(this.random).getAddress();
-			}
+			select _r.getAddress()).ToList<int>();
 		}
 		else if (this.tainted_addresses.Count > 0)
 		{
-			this.announced_address = this.tainted_addresses.getRandomElementFromList(this.random);
+			pool_announcements = (from _a in this.tainted_addresses
+			select _a).ToList<int>();
+		}
+		if (pool_announcements.Count > 1 && pool_announcements.Contains(1))
+		{
+			pool_announcements.Remove(1);
+		}
+		if (pool_announcements.Count > 0)
+		{
+			this.announced_address = pool_announcements.getRandomElementFromList(this.random);
 		}
 		if (this.announced_address != -1)
 		{
 			return string.Format("#{0} listened to my lecture", this.announced_address);
 		}
-		return "No one listened to my lecture!";
+		return "No one listened to my lecture!";	
 	}
 
 	// Token: 0x06003D08 RID: 15624 RVA: 0x0003D8F8 File Offset: 0x0003BAF8
@@ -221,13 +233,8 @@ public class Lecturer : RoleData
 	{
 		return _occupent.is_a && this.announced_address == _occupent.maybe_a.value.getAddress();
 	}
-public override int execution_order
-	{
-		get
-		{
-			return 20015;
-		}
-	}
+
+
 	// Token: 0x06003D11 RID: 15633 RVA: 0x000C2E7C File Offset: 0x000C107C
 	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onRoundStartAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, List<RoleData> _suspects)
 	{
