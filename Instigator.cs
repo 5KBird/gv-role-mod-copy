@@ -60,7 +60,54 @@ public class Instigator : RoleData
 			});
 		}
 	}
-
+	public override List<ValueTuple<DescriptionType, string>> english_extra_descriptions
+	{
+		get
+		{
+			return new List<ValueTuple<DescriptionType, string>>
+			{
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
+				{
+					"I make ",
+					Keywords.CARDINALLY_ADJACENT.toString(),
+					" ",
+					TextHelper.innocentRoles,
+					" be percieved as the following ",
+					"classifications".asKeyword(Keywords.CLASSIFICATION),
+					" in order : ",
+					RoleClassifications.MEDDLER.toString(),
+					", ",
+					RoleClassifications.UNDERLING.toString(),
+					", ",
+					RoleClassifications.TRAITOR.toString(),
+					"."
+				})),
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
+				{
+					"When I am ",
+					TextHelper.arrested,
+					" I ",
+					Keywords.ANNOUNCE.toString(),
+					" who I affected."
+				})),
+				new ValueTuple<DescriptionType, string>(DescriptionType.LYING_OR_TAINTED, string.Concat(new string[]
+				{
+					TextHelper.whenIAmTainted,
+					", I don't change how ",
+					Keywords.CARDINALLY_ADJACENT.toString(),
+					" ",
+					TextHelper.innocentRoles,
+					" are percieved and ",
+					Keywords.ANNOUNCE.toString(),
+					" that I have no ",
+					RoleClassifications.INNOCENT.toString(),
+					" neighbors when ",
+					TextHelper.arrested,
+					"."
+				}))
+			};
+		}
+	}
 
  protected override DisguiseCharacteristics generateDisguiseCharacteristics(Case _case_ref)
 	{
