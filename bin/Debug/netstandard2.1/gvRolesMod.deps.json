@@ -18,7 +18,8 @@
           "Assembly-CSharp": "0.0.0.0",
           "DMF-Common-Library.Reference": "1.0.0.0",
           "gildedrunegames.grglib": "0.0.0.0",
-          "gildedrunegames.grglocalisation": "0.0.0.0"
+          "gildedrunegames.grglocalisation": "0.0.0.0",
+          "XNode": "0.0.0.0"
         },
         "runtime": {
           "gvRolesMod.dll": {}
@@ -406,19 +407,19 @@
           }
         }
       },
-      "DMF-Compat/1.0.0.0": {
-        "runtime": {
-          "DMF-Compat.dll": {
-            "assemblyVersion": "1.0.0.0",
-            "fileVersion": "1.0.0.0"
-          }
-        }
-      },
       "XNode/0.0.0.0": {
         "runtime": {
           "XNode.dll": {
             "assemblyVersion": "0.0.0.0",
             "fileVersion": "0.0.0.0"
+          }
+        }
+      },
+      "DMF-Compat/1.0.0.0": {
+        "runtime": {
+          "DMF-Compat.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
           }
         }
       }
@@ -728,12 +729,12 @@
       "serviceable": false,
       "sha512": ""
     },
-    "DMF-Compat/1.0.0.0": {
+    "XNode/0.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""
     },
-    "XNode/0.0.0.0": {
+    "DMF-Compat/1.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

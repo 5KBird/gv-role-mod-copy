@@ -115,8 +115,8 @@ public class gvRolesMod : IDuperyPlugin
             CocktailServeur.roleValue = RegisterRole(Core, CocktailServeur.ID,new CocktailServeurFactory(),generic:false,casino:true);
             Hypnotist.roleValue = RegisterRole(Core, Hypnotist.ID,new HypnotistFactory(), classification:RoleClassifications.UNDERLING);
             Silent.roleValue = RegisterRole(Core, Silent.ID,new SilentFactory(), classification:RoleClassifications.TRAITOR);
-            Summoner.roleValue = RegisterRole(Core, Summoner.ID,new SummonerFactory(), classification:RoleClassifications.TRAITOR);
-       Illiterate.roleValue = RegisterRole(Core, Illiterate.ID,new IlliterateFactory(), classification:RoleClassifications.MEDDLER);
+            Summoner.roleValue = RegisterRole(Core, Summoner.ID,new SummonerFactory(), classification:RoleClassifications.TRAITOR,generic:false,office:true,casino:true);
+            Illiterate.roleValue = RegisterRole(Core, Illiterate.ID,new IlliterateFactory(), classification:RoleClassifications.MEDDLER,generic:false,office:true,docks:true);
         
 
 
@@ -128,7 +128,7 @@ public class gvRolesMod : IDuperyPlugin
 
     public void PostInit(PostInitCore Core)
     {
-        Core.GetRoleMetaData(BaseGameIDs.GetBaseGameID(Roles.PRIEST)).RegionTier.Clear();
+        //Core.GetRoleMetaData(BaseGameIDs.GetBaseGameID(Roles.PRIEST)).RegionTier.Clear();
     }
     
     private void RegisterSpriteFromName(string name, ID id,PreInitCore Core,string _mod_path)
