@@ -67,6 +67,7 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Hypnotist",Hypnotist.ID,Core,_mod_path);
         RegisterSpriteFromName("Silent",Silent.ID,Core,_mod_path);
         RegisterSpriteFromName("Summoner",Summoner.ID,Core,_mod_path);
+        RegisterSpriteFromName("Illiterate",Illiterate.ID,Core,_mod_path);
 
         // Register config file or images here.
     }
@@ -115,6 +116,7 @@ public class gvRolesMod : IDuperyPlugin
             Hypnotist.roleValue = RegisterRole(Core, Hypnotist.ID,new HypnotistFactory(), classification:RoleClassifications.UNDERLING);
             Silent.roleValue = RegisterRole(Core, Silent.ID,new SilentFactory(), classification:RoleClassifications.TRAITOR);
             Summoner.roleValue = RegisterRole(Core, Summoner.ID,new SummonerFactory(), classification:RoleClassifications.TRAITOR);
+       Illiterate.roleValue = RegisterRole(Core, Illiterate.ID,new IlliterateFactory(), classification:RoleClassifications.MEDDLER);
         
 
 
