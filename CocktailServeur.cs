@@ -167,6 +167,7 @@ public class CocktailServeur : ModdedCasinoRoleData, IHaveSpecialAbility, IHaveA
 			if (suspectAbilityData != null)
 			{
 				this.suspect_picked = suspectAbilityData.role.maybe<Roles>();
+				if (has_bad_info){return;}
 				_board.getRolesInPlay().Values.ToList<RoleData>().ForEach(delegate(RoleData _r)
 				{
 					if (_r.role == suspectAbilityData.role)
@@ -203,7 +204,7 @@ public class CocktailServeur : ModdedCasinoRoleData, IHaveSpecialAbility, IHaveA
 		bool flag = _snap.address_occupents.Values.Any((RoleData _r) => _r.role == this.suspect_picked.value);
 		if (base.has_bad_info)
 		{
-			flag = !flag;
+			flag = false;
 		}
 		if (flag)
 		{
