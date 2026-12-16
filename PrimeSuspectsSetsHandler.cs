@@ -12,6 +12,8 @@ using BepInEx.Configuration;
 using System.Reflection;
 using Nodes.Logic;
 using GRGLib.Serializable;
+using CaseCreation;
+using Leads;
 
 
 class PrimeSuspectPatches
@@ -34,11 +36,51 @@ class PrimeSuspectPatches
             __instance.add_modded_sets(ref ___tier_up_sets);
             return true;
         }
-
         
+    }
+    [HarmonyPatch]
+    internal class OtherPatches
+    {
+        
+        [HarmonyPatch(typeof(RoleSetInfoStruct),"orderRoles")]
+        [HarmonyPrefix]
+        static bool orderRolesPatch(RoleSetInfoStruct __instance)
+        {
+            __instance.set_roles = __instance.set_roles.OrderBy(delegate(Roles _e)
+			{
+				if (RolesSetsHelper.secrets.GetValueOrDefault(__instance.set_name,new List<Roles>()).Contains(_e))
+				{
+					return 4;
+				}
+				int result;
+				switch (_e.getClassificationFromRoleType())
+				{
+				case RoleClassifications.INNOCENT:
+					result = 0;
+					break;
+				case RoleClassifications.MEDDLER:
+					result = 1;
+					break;
+				case RoleClassifications.UNDERLING:
+					result = 2;
+					break;
+				case RoleClassifications.TRAITOR:
+					result = 3;
+					break;
+				default:
+					result = -1;
+					break;
+				}
+				return result;
+			}).ToList<Roles>();
+            return false;
+        }
+        
+
     }
 }
 public static class RolesSetsHelper{
+    public static Dictionary<string,List<Roles>> secrets = new Dictionary<string,List<Roles>>();
     public static void setSetRoles(this RoleSetsGraph _graph, List<Roles> roles)
     {
         roles.ForEach(delegate(Roles _r)
@@ -57,6 +99,7 @@ public static class RolesSetsHelper{
     }
     public static void add_modded_sets(this RegionDataSO _regionData, ref  List<ListStruct<RoleSetsGraph>>  tier_up_sets)
     {
+        _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Star.roleValue,Contrarian.roleValue,GuiltyClient.roleValue,gvRolesMod.Instigator.roleValue,Purist.roleValue,Roles.FALL_GUY},"Mistaken Truths");
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{TourGuide.roleValue,Analyst.roleValue,Prankster.roleValue,Hypnotist.roleValue,Silent.roleValue},"Ultimate Underlings");
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Cartographer.roleValue,Ranger.roleValue,Roles.WANNABE,Murderer.roleValue,Roles.SMOKER},"Positioning", RoleSetsGraph.SetsType.OFFICE);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.LIBRARIAN,Roles.RESEARCHER,Roles.TEACHER,Roles.MATHEMATICIAN,Lecturer.roleValue},"Academics", RoleSetsGraph.SetsType.OFFICE);
@@ -93,10 +136,10 @@ public static class RolesSetsHelper{
         
         lead_title_suffixField.SetValue(roleSetsGraph, name.ToUpper());
 
-		//if (roles.Count > 5)
-		//{
-		//	roleSetsGraph.setSetSecretRoles(roles.GetRange(5, roles.Count - 5));
-		//}
+		if (roles.Count > 5)
+		{
+			roleSetsGraph.setSetSecretRoles(roles.GetRange(5, roles.Count - 5));
+		}
 		return roleSetsGraph;
     }
 
@@ -110,5 +153,9 @@ public static class RolesSetsHelper{
 		        tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Add(get_moded_set(roles,name,type));
             }
         }
+    }
+    public static void setSetSecretRoles(this RoleSetsGraph _graph, List<Roles> roles)
+    {
+        secrets[_graph.getSetName()]=roles;
     }
 }
