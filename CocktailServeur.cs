@@ -216,13 +216,13 @@ public class CocktailServeur : ModdedCasinoRoleData, IHaveSpecialAbility, IHaveA
 	// Token: 0x06003FB9 RID: 16313
 	private string inTownEnglish(string _data)
 	{
-		return "The " + _data + " is in the Casino.";
+		return $"I served cocktail to the {_data}";
 	}
 
 	// Token: 0x06003FBA RID: 16314
 	private string notInTownEnglish(string _data)
 	{
-		return "The " + _data + " is not around today.";
+		return "This drink isn't on the menu";
 	}
 
 	// Token: 0x17000F2F RID: 3887

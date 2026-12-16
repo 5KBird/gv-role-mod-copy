@@ -114,7 +114,7 @@ public override List<ValueTuple<DescriptionType, string>> english_extra_descript
 	// Token: 0x06001C30 RID: 7216 RVA: 0x000283D3 File Offset: 0x000265D3
 	private string getInfoEnglish(string _data)
 	{
-		return _data + " good neighbour{#/s} surround me.";
+		return $"I located {_data} of my teammates surrounding me";
 	}
 
 	// Token: 0x06001C31 RID: 7217 RVA: 0x000283E5 File Offset: 0x000265E5
