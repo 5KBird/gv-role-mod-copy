@@ -21,7 +21,6 @@ class TaintImmunePatches
         [HarmonyPrefix]
        static bool forceTruthPatch(RoleData __instance)
         {
-            Debug.Log("okok");
             __instance.SetTaintImmune(true);
             return true;
         }

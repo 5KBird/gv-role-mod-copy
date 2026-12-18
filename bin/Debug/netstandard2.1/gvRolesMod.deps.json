@@ -19,6 +19,7 @@
           "DMF-Common-Library.Reference": "1.0.0.0",
           "gildedrunegames.grglib": "0.0.0.0",
           "gildedrunegames.grglocalisation": "0.0.0.0",
+          "UnityEngine.UI": "1.0.0.0",
           "XNode": "0.0.0.0"
         },
         "runtime": {
@@ -407,6 +408,14 @@
           }
         }
       },
+      "UnityEngine.UI/1.0.0.0": {
+        "runtime": {
+          "UnityEngine.UI.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
       "XNode/0.0.0.0": {
         "runtime": {
           "XNode.dll": {
@@ -725,6 +734,11 @@
       "sha512": ""
     },
     "gildedrunegames.grglocalisation/0.0.0.0": {
+      "type": "reference",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "UnityEngine.UI/1.0.0.0": {
       "type": "reference",
       "serviceable": false,
       "sha512": ""

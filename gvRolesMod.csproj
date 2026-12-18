@@ -34,6 +34,9 @@
     <Reference Include="XNode">
       <HintPath>..\libs\XNode.dll</HintPath>
     </Reference>
+    <Reference Include="UnityEngine.UI">
+      <HintPath>..\libs\UnityEngine.UI.dll</HintPath>
+    </Reference>
   </ItemGroup>
 
   <ItemGroup>
