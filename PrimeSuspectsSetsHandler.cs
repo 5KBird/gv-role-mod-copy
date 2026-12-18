@@ -110,6 +110,7 @@ public static class RolesSetsHelper{
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Star.roleValue,Roles.VISIONARY,Roles.JOKER_R,BingoCaller.roleValue,Mistwalker.roleValue},"Sleeper Bets", RoleSetsGraph.SetsType.CASINO);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.CLAIRVOYANT,Roles.SPOTTER,Roles.GHOST,Roles.SPECTRE,Mistwalker.roleValue},"Cryptic Seas", RoleSetsGraph.SetsType.DOCKS);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.PRIEST,Roles.RESEARCHER,Roles.CHATTER_BOX,Roles.PREACHER,Summoner.roleValue},"Witch Hunting", RoleSetsGraph.SetsType.OFFICE);
+        _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Angel.roleValue,Raven.roleValue,Spirit.roleValue,Apparition.roleValue,GrimReaper.roleValue},"Bloodbath");
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.GOOD_COP,Roles.EMPATH,Roles.CONMAN,Roles.BAD_COP,Riot.roleValue},"Tipping Scales", RoleSetsGraph.SetsType.OFFICE);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.DOPPELGANGER,Roles.MYTHOMANIAC,Roles.COPYCAT,Roles.STALKER,Bodyswapper.roleValue},"Identity Theft", RoleSetsGraph.SetsType.OFFICE);
     }
