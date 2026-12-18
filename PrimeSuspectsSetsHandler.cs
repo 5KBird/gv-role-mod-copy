@@ -145,12 +145,15 @@ public static class RolesSetsHelper{
 
     public static void register_modded_set(this RegionDataSO _regionData, ref  List<ListStruct<RoleSetsGraph>>  tier_up_sets, List<Roles> roles, string name, RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO)
     {
-        if (!tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Any(_graph=> _graph.getSetName()==name+" Set"))
+		tier_up_sets.Last().list.RemoveAll((RoleSetsGraph _graph) => _graph.getSetName() == name + " Set"&& _graph.getSetRoles().Count<roles.Count);
+
+        if (!tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Any(_graph=> _graph.getSetName()==name+" Set" ))
         {
             Regions region = _regionData.region;
             if ((region == Regions.OFFICE && (type & RoleSetsGraph.SetsType.OFFICE) != RoleSetsGraph.SetsType.NONE) || (region == Regions.CASINO && (type & RoleSetsGraph.SetsType.CASINO) != RoleSetsGraph.SetsType.NONE) || (region == Regions.DOCKS && (type & RoleSetsGraph.SetsType.DOCKS) != RoleSetsGraph.SetsType.NONE))
 		    {
 		        tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Add(get_moded_set(roles,name,type));
+                Debug.Log($"Prime suspect set {name} added to region {region}");
             }
         }
     }
