@@ -11,7 +11,7 @@ using System.Linq;
 using GRGLib.Extensions.Random;
 
 // Token: 0x0200082A RID: 2090
-public class CocktailServeur : ModdedCasinoRoleData, IHaveSpecialAbility, IHaveAbility
+public class CocktailServeur : ModdedCasinoRoleData, IHaveSpecialAbility, IHaveAbility, IHaveSpecialSpecificAbility
 {
 
     public static ID ID { get; } = new ID("gvRolesMod", "CocktailServeur");

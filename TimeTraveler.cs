@@ -59,6 +59,7 @@ public class TimeTraveler : RoleData
         }
     }
 
+
     // Token: 0x1700000A RID: 10
     // (get) Token: 0x06000014 RID: 20
     public override string english_description
@@ -69,7 +70,7 @@ public class TimeTraveler : RoleData
             {
                 "When investigated, I name two suspects I saw get ",
                 TextHelper.arrested,
-                " in the future. One of them is ",
+                " in the future. Exactly one of them is ",
                 Alignments.EVIL.toString(),
                 "."
             });
@@ -136,9 +137,8 @@ public class TimeTraveler : RoleData
 				{
 					return this.savedStatement = blank_info;
 				}
-				to_announce.Add( evils_appearances.getRandomElementFromList(random));
-				list.Remove(to_announce.First());
-				to_announce.Add(list.getRandomElementFromList(random));
+				to_announce.Add(evils_appearances.getRandomElementFromList(random));
+				to_announce.Add(good_only.getRandomElementFromList(random));
 			}
 			else
 			{

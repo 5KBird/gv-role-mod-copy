@@ -58,6 +58,8 @@ public class Merfolk : RoleData
 				TextHelper.roles,
 				" consider me as a ",
 				RoleClassifications.TRAITOR.toString(),
+				" unless I am ",
+				TextHelper.tainted,
 				". ",
 				TextHelper.iLieAndPretendSuspected
 			});
@@ -87,14 +89,6 @@ public class Merfolk : RoleData
 					" name and ",
 					Keywords.ADDRESS.toString(),
 					" are correct."
-				})),
-				new ValueTuple<DescriptionType, string>(DescriptionType.LYING_OR_TAINTED, string.Concat(new string[]
-				{
-					"When I am ",
-					TextHelper.tainted,
-					" I appear as an ",
-					RoleClassifications.UNDERLING.toString(),
-					"."
 				}))
 			};
 		}
@@ -128,7 +122,7 @@ public class Merfolk : RoleData
 		{
 			return RoleClassifications.TRAITOR;
 		}
-		return RoleClassifications.UNDERLING;
+		return base.getVisualClassification();
 	}
 
 

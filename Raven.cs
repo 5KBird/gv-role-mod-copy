@@ -248,7 +248,24 @@ public class Raven : RoleData
 			return "5KBird";
 		}
 	}
-
+	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onAbilityUsedAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, int _ability_user_address, List<int> _target_addresses)
+	{
+		if (base.dead)
+		{
+			return _board;
+		}
+		if (_target_addresses.Count != 1)
+		{
+			return _board;
+		}
+		RoleData roleData = _board.getRolesInPlay()[_target_addresses.First<int>()];
+		RoleData roleData2 = _board.getRolesInPlay()[_ability_user_address];
+		if (roleData2.getVisualAppearance() == Angel.roleValue && roleData2.has_bad_info == (roleData.getVisualAlignment() == Alignments.EVIL))
+		{
+			base.resetInfo();
+		}
+		return base.onAbilityUsedAction(_board, _payload, _ability_user_address, _target_addresses);
+	}
 
 
 	// Token: 0x06003F16 RID: 16150 RVA: 0x0003ECF2 File Offset: 0x0003CEF2

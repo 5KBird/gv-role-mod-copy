@@ -44,7 +44,21 @@ public class Summoner : RoleData
     public static Roles roleValue;
     public override Roles role => roleValue;
 
-    
+    protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onArrestAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, int _arrested_address)
+	{
+		if (base.dead || base.tainted)
+		{
+			return _board;
+		}
+		if (_arrested_address == base.address)
+		{
+			this.override_reveal_role = new Maybe<Roles>();
+			base.setDisguise(new Maybe<RoleData>(), false);
+			base.resetInfo();
+			return _board;
+		}
+		return _board;
+	}
 // Token: 0x06003EDC RID: 16092 RVA: 0x0002288F File Offset: 0x00020A8F
 	protected override DisguiseCharacteristics generateDisguiseCharacteristics(Case _case_ref)
 	{
@@ -54,7 +68,7 @@ public class Summoner : RoleData
 	// Token: 0x06003EDD RID: 16093 RVA: 0x0002723B File Offset: 0x0002543B
 	public override string generateInfoString(CaseSnapshot _snap)
 	{
-		throw new NotImplementedException();
+		return TextHelper.transformedLocalised(this.estimated_transformation.value.Item1, this.estimated_transformation.value.Item2);
 	}
 
 
@@ -111,6 +125,14 @@ public class Summoner : RoleData
 					" even if I am ",
 					TextHelper.tainted,
 					"."
+				})),
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
+				{
+					"When I am ",
+					TextHelper.arrested,
+					" I ",
+					Keywords.ANNOUNCE.toString(),
+					$" who I {TextHelper.transformed}."
 				}))
 			};
 		}
@@ -151,7 +173,7 @@ public class Summoner : RoleData
 	{
 		get
 		{
-			return false;
+			return true;
 		}
 	}
 
@@ -161,7 +183,7 @@ public class Summoner : RoleData
 	{
 		get
 		{
-			return false;
+			return base.arrested && !base.dead;
 		}
 	}
 
