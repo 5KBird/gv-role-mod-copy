@@ -114,7 +114,9 @@ public static class RolesSetsHelper{
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.GOOD_COP,Roles.EMPATH,Roles.CONMAN,Roles.BAD_COP,Riot.roleValue},"Tipping Scales", RoleSetsGraph.SetsType.OFFICE);
         _regionData.register_modded_set(ref tier_up_sets,new List<Roles>{Roles.DOPPELGANGER,Roles.MYTHOMANIAC,Roles.COPYCAT,Roles.STALKER,Bodyswapper.roleValue},"Identity Theft", RoleSetsGraph.SetsType.OFFICE);
     }
-    public static RoleSetsGraph get_moded_set(List<Roles> roles, string name, RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO)
+    public static RoleSetsGraph get_moded_set(List<Roles> roles, string name, 
+    RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO,
+    string differenciated_lead_name="")
     {
         RoleSetsGraph roleSetsGraph = ScriptableObject.CreateInstance<RoleSetsGraph>();
 		roleSetsGraph.setSetRoles(roles);
@@ -135,7 +137,7 @@ public static class RolesSetsHelper{
         if (lead_title_suffixField is null){
             Debug.LogError("RoleSetsGraph.lead_title_suffix field not found (via reflection).");} 
         
-        lead_title_suffixField.SetValue(roleSetsGraph, name.ToUpper());
+        lead_title_suffixField.SetValue(roleSetsGraph, ((differenciated_lead_name!="")?differenciated_lead_name:name).ToUpper());
 
 		if (roles.Count > 5)
 		{
@@ -144,7 +146,9 @@ public static class RolesSetsHelper{
 		return roleSetsGraph;
     }
 
-    public static void register_modded_set(this RegionDataSO _regionData, ref  List<ListStruct<RoleSetsGraph>>  tier_up_sets, List<Roles> roles, string name, RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO)
+    public static void register_modded_set(this RegionDataSO _regionData, ref  List<ListStruct<RoleSetsGraph>>  tier_up_sets, List<Roles> roles, string name, 
+    RoleSetsGraph.SetsType type = RoleSetsGraph.SetsType.OFFICE | RoleSetsGraph.SetsType.DOCKS | RoleSetsGraph.SetsType.CASINO,
+    string differenciated_lead_name="")
     {
 		tier_up_sets.Last().list.RemoveAll((RoleSetsGraph _graph) => _graph.getSetName() == name + " Set"&& _graph.getSetRoles().Count<roles.Count);
 
@@ -152,8 +156,8 @@ public static class RolesSetsHelper{
         {
             Regions region = _regionData.region;
             if ((region == Regions.OFFICE && (type & RoleSetsGraph.SetsType.OFFICE) != RoleSetsGraph.SetsType.NONE) || (region == Regions.CASINO && (type & RoleSetsGraph.SetsType.CASINO) != RoleSetsGraph.SetsType.NONE) || (region == Regions.DOCKS && (type & RoleSetsGraph.SetsType.DOCKS) != RoleSetsGraph.SetsType.NONE))
-		    {
-		        tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Add(get_moded_set(roles,name,type));
+    	    {
+		        tier_up_sets.Last<ListStruct<RoleSetsGraph>>().list.Add(get_moded_set(roles,name,type,differenciated_lead_name));
                 Debug.Log($"Prime suspect set {name} added to region {region}");
             }
         }
