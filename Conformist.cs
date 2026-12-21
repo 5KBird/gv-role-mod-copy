@@ -226,3 +226,30 @@ public class Conformist : RoleData
 	// Token: 0x0400016E RID: 366
 	private int target_address = -1;
 }
+// Token: 0x020000E6 RID: 230
+public class ConformistFactory : IRoleDataFactory
+{
+	// Token: 0x060005B2 RID: 1458 RVA: 0x00003CE4 File Offset: 0x00001EE4
+	public RoleData CreateEmpty()
+	{
+		return new Conformist(new global::System.Random());
+	}
+
+	// Token: 0x060005B3 RID: 1459 RVA: 0x00003CF0 File Offset: 0x00001EF0
+	public RoleData CreateSetRole(int address, ValueTuple<int, int> boardPos, global::System.Random rand, Maybe<RoleData> _true_self, SerializableDictionary<string, SpecialFlagData> _special_flags)
+	{
+		return new Conformist(address, new Vector2Int(boardPos.Item1, boardPos.Item2), rand, _true_self, _special_flags);
+	}
+
+	// Token: 0x060005B4 RID: 1460 RVA: 0x00012354 File Offset: 0x00010554
+	public RoleData disguiseFromSave(RoleDataSave _save, global::System.Random _rand)
+	{
+		return new Conformist(_save, new Maybe<RoleInfoSave>(), new Maybe<RoleDataSave>(), _rand, (RoleDataSave _rs) => _rs.disguiseFromSave(_rand));
+	}
+
+	// Token: 0x060005B5 RID: 1461 RVA: 0x00012390 File Offset: 0x00010590
+	public RoleData fromSave(RoleSave _save, global::System.Random _rand)
+	{
+		return new Conformist(_save.data, _save.info.maybe<RoleInfoSave>(), _save.disguise, _rand, (RoleDataSave _rs) => _rs.disguiseFromSave(_rand));
+	}
+}
