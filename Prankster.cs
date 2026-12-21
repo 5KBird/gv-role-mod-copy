@@ -207,7 +207,7 @@ public class Prankster : RoleData
 	// Token: 0x06003D77 RID: 15735 RVA: 0x000C3A58 File Offset: 0x000C1C58
 	public override bool checkHoverFocus(CaseSnapshot _snap, Vector2Int _position, Either<RoleData, LocationData> _occupent)
 	{
-		return _occupent.is_a && _occupent.maybe_a.value.getIsInvestigated() && !_occupent.maybe_a.value.getIsObscured() && _occupent.maybe_a.value.getVisualAppearance() == this.target_role;
+		return _occupent.is_a && _occupent.maybe_a.value.getIsInvestigated() && !_occupent.maybe_a.value.getIsObscured() && _occupent.maybe_a.value.getVisualAppearance() == this.said_role;
 	}
 
 	// Token: 0x17000E69 RID: 3689
@@ -226,7 +226,7 @@ public class Prankster : RoleData
 	{
 		get
 		{
-			return this.target_role > (Roles)0;
+			return this.said_role > (Roles)0;
 		}
 	}
 
