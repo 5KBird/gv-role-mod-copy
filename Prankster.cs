@@ -26,21 +26,13 @@ public class Prankster : RoleData
 		{
 			string[] array = _save.unique_data.Split(',', StringSplitOptions.None);
 			this.said_role = (Roles)int.Parse(array[0]);
-			this.target_role = (Roles)int.Parse(array[1]);
-			if (array[2] == "f")
-			{
-				this.estimated_transformation = new Maybe<ValueTuple<int, Roles>>();
-			}
-			else
-			{
-				this.estimated_transformation = new ValueTuple<int, Roles>(int.Parse(array[2]), (Roles)int.Parse(array[3])).maybe<ValueTuple<int, Roles>>();
-			}
+			this.target_address = int.Parse(array[1]);
 		}
 		catch (Exception arg)
 		{
 			Debug.LogError(string.Format("Failed to load {0}!\nSave: {1}\nError: {2}", this.role, _save.unique_data, arg));
 			this.said_role = (Roles)(-1);
-			this.estimated_transformation = new Maybe<ValueTuple<int, Roles>>();
+			this.target_address = -1;
 		} }
     
     public static Roles roleValue;
@@ -93,7 +85,7 @@ public class Prankster : RoleData
 	{
 		if (!base.has_bad_info)
 		{
-			return this.englishInfo(this.target_role.toString());
+			return this.englishInfo(this.said_role.toString());
 		}
 		List<RoleData> list = (from _e in _snap.board.getRolesNotInPlay(_snap.true_suspect_list)
 		where _e.role.getClassificationFromRoleType() == RoleClassifications.UNDERLING
@@ -103,13 +95,15 @@ public class Prankster : RoleData
 			return this.englishNoInfo();
 		}
 		RoleData randomElementFromList = list.getRandomElementFromList(this.random);
+		this.target_address = randomElementFromList.getAddress();
+		this.said_role = randomElementFromList.role;
 		return this.englishInfo(randomElementFromList.role.toString());
 	}
 
 	// Token: 0x06003D6F RID: 15727 RVA: 0x000C3874 File Offset: 0x000C1A74
 	public override string getUniqueSaveData()
 	{
-		return string.Format("{0},{1},{2}", (int)this.said_role, (int)this.target_role, this.estimated_transformation.is_some ? string.Format("{0},{1}", this.estimated_transformation.value.Item1, (int)this.estimated_transformation.value.Item2) : "f");
+		return string.Format("{0},{1}", (int)this.said_role, this.target_address);
 	}
 
 	// Token: 0x06003D70 RID: 15728 RVA: 0x0003DC90 File Offset: 0x0003BE90
@@ -124,7 +118,7 @@ public class Prankster : RoleData
 	{
 		get
 		{
-			return this.target_role != role;
+			return this.said_role != role;
 		}
 	}
 
@@ -258,7 +252,7 @@ public class Prankster : RoleData
 		RoleData randomElementFromList = rolesInPlayOfClass.getRandomElementFromList(this.random);
 		randomElementFromList.setTainted(true);
 		this.target_address = randomElementFromList.getAddress();
-		this.target_role = randomElementFromList.role;
+		this.said_role = randomElementFromList.role;
 		return base.onRoundStartAction(_board, _payload, _suspects);
 	}
 
@@ -274,15 +268,9 @@ public class Prankster : RoleData
 
 	// Token: 0x04001F76 RID: 8054
 	private Roles said_role = (Roles)(-1);
-
-	// Token: 0x04001F77 RID: 8055
-	private Maybe<ValueTuple<int, Roles>> estimated_transformation = new Maybe<ValueTuple<int, Roles>>();
-
+	
 	// Token: 0x04001F78 RID: 8056
 	private int target_address = -1;
-
-	// Token: 0x04001F79 RID: 8057
-	private Roles target_role = roleValue;
 
 }
 public class PranksterFactory : IRoleDataFactory
