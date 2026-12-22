@@ -97,7 +97,9 @@ public class Conformist : RoleData
 				{
 					"When I am ",
 					TextHelper.tainted,
-					" I do not make others ",
+					" or not ",
+					TextHelper.pretending,
+					", I do not make others ",
 					Keywords.PRETEND.toString(),
 					"."
 				})),
@@ -119,6 +121,18 @@ public class Conformist : RoleData
 					TextHelper.roles,
 					" that don't have my ",
 					Keywords.APPEARANCE.toString(),
+					". If I ",
+					Keywords.PRETEND.toString(),
+					" to be a ",
+					Keywords.ROLE.toString(),
+					" with an ",
+					Keywords.ABILITY.toString(),
+					", then I will not make another ",
+					Keywords.ABILITY.toString(),
+					" ",
+					Keywords.ROLE.toString(),
+					" ",
+					Keywords.PRETEND.toString(),
 					"."
 				}))
 			};
@@ -203,18 +217,22 @@ public class Conformist : RoleData
 	// Token: 0x060005B0 RID: 1456
 	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onRoundStartAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, List<RoleData> _suspects)
 	{
-		if (base.tainted)
+		if (base.tainted || !this.disguise.is_some)
 		{
 			return _board;
 		}
 		List<RoleData> list = _board.getRolesInPlay().Values.Where<RoleData>((RoleData _e) => _e.getVisualClassification() == RoleClassifications.INNOCENT && _e.getVisualRole().role != base.getVisualRole().role).ToList<RoleData>();
+		if (base.getVisualRole().getHasAnyAbility())
+		{
+			list = list.Where<RoleData>((RoleData _f) => !_f.getHasAnyAbility()).ToList<RoleData>();
+		}
 		if (list.Count == 0)
 		{
-			Debug.LogError(string.Format("Conformist Cannot find any Innocent that fit the requirements.", Array.Empty<object>()));
+			Debug.LogError(string.Format("Conformist Cannot find any Innocent that fit the requirements (Either all Innos already look my apperance or there is ability issues).", Array.Empty<object>()));
 			return _board;
 		}
 		RoleData randomElementFromList = list.getRandomElementFromList<RoleData>(this.random);
-		randomElementFromList.overrideWithNewDisguise(base.getVisualRole().role, false, false);
+		randomElementFromList.overrideWithNewDisguise(base.getVisualRole().role, true, true);
 		randomElementFromList.getDisguise().value.onRoundStarted(_board, _payload, _suspects);
 		this.target_address = randomElementFromList.getAddress();
 		return _board;
