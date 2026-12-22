@@ -128,6 +128,18 @@ public class Ringleader : RoleData
 					TextHelper.roles,
 					" that don't have my ",
 					Keywords.APPEARANCE.toString(),
+					". If I ",
+					Keywords.PRETEND.toString(),
+					" to be a ",
+					Keywords.ROLE.toString(),
+					" with an ",
+					Keywords.ABILITY.toString(),
+					", then I will not make another ",
+					Keywords.ABILITY.toString(),
+					" ",
+					Keywords.ROLE.toString(),
+					" ",
+					Keywords.PRETEND.toString(),
 					"."
 				})),
 				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, string.Concat(new string[]
@@ -234,18 +246,22 @@ public class Ringleader : RoleData
 	// Token: 0x060005CF RID: 1487
 	protected override Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> onRoundStartAction(Dictionary<Vector2Int, Maybe<Either<RoleData, LocationData>>> _board, CaseActionPayload _payload, List<RoleData> _suspects)
 	{
-		if (base.tainted)
+		if (base.tainted || !this.disguise.is_some)
 		{
 			return _board;
 		}
 		List<RoleData> list = _board.getRolesInPlay().Values.Where<RoleData>((RoleData _e) => _e.getAddress() != base.address && _e.getTrueClassification() != RoleClassifications.MEDDLER && _e.getVisualRole().role != base.getVisualRole().role).ToList<RoleData>();
+		if (base.getVisualRole().getHasAnyAbility())
+		{
+			list = list.Where<RoleData>((RoleData _f) => !_f.getHasAnyAbility()).ToList<RoleData>();
+		}
 		if (list.Count == 0)
 		{
 			Debug.LogError("Ringleader Transformed 0 roles (Not 2)!");
 			return _board;
 		}
 		RoleData randomElementFromList = list.getRandomElementFromList<RoleData>(this.random);
-		randomElementFromList.overrideWithNewDisguise(base.getVisualRole().role, false, false);
+		randomElementFromList.overrideWithNewDisguise(base.getVisualRole().role, true, true);
 		randomElementFromList.getDisguise().value.onRoundStarted(_board, _payload, _suspects);
 		this.targets.Add(randomElementFromList.getAddress());
 		if (randomElementFromList.getVisualClassification() == RoleClassifications.INNOCENT)
@@ -260,7 +276,7 @@ public class Ringleader : RoleData
 			return _board;
 		}
 		RoleData randomElementFromList2 = list.getRandomElementFromList<RoleData>(this.random);
-		randomElementFromList2.overrideWithNewDisguise(base.getVisualRole().role, true, false);
+		randomElementFromList2.overrideWithNewDisguise(base.getVisualRole().role, true, true);
 		randomElementFromList2.getDisguise().value.onRoundStarted(_board, _payload, _suspects);
 		this.targets.Add(randomElementFromList2.getAddress());
 		if (randomElementFromList2.getVisualClassification() == RoleClassifications.INNOCENT)
