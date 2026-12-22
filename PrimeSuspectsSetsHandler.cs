@@ -44,7 +44,7 @@ class PrimeSuspectPatches
         
         [HarmonyPatch(typeof(RoleSetInfoStruct),"orderRoles")]
         [HarmonyPrefix]
-        static bool orderRolesPatch(RoleSetInfoStruct __instance)
+        static bool orderRolesPatch(ref RoleSetInfoStruct __instance)
         {
             __instance.set_roles = __instance.set_roles.OrderBy(delegate(Roles _e)
 			{
@@ -76,7 +76,7 @@ class PrimeSuspectPatches
             return false;
         }
         
-
+        
     }
 }
 public static class RolesSetsHelper{

@@ -219,7 +219,16 @@ public class Ringleader : RoleData
 	protected override DisguiseCharacteristics generateDisguiseCharacteristics(Case _case_ref)
 	{
 		return new DisguiseCharacteristics(DisguiseTarget.IN_PLAY, new List<RoleClassifications> { RoleClassifications.INNOCENT }, 
-		(_r=> !_r.getGenerationConstraints().isOfMarker(RoleGenerationMarkers.SELF_CONFIRM)),new List<Roles>(), true);
+		(_r=> !_r.getGenerationConstraints().isOfMarker(RoleGenerationMarkers.SELF_CONFIRM)),new List<Roles>{
+			Roles.PRIEST,
+			Roles.JOURNALIST,
+			Roles.CLOCK_MAKER,
+			Roles.MECHANIC,
+			Roles.NAVIGATOR,
+			Roles.HOT_SHOT,
+			Roles.WITNESS,
+			TourGuide.roleValue
+		}, true);
 	}
 
 	// Token: 0x060005CF RID: 1487
