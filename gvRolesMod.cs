@@ -71,7 +71,9 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Angel",Angel.ID,Core,_mod_path);
         RegisterSpriteFromName("Merfolk",Merfolk.ID,Core,_mod_path);
 		RegisterSpriteFromName("Conformist",Conformist.ID,Core,_mod_path);
-		RegisterSpriteFromName("Ringleader",Ringleader.ID,Core,_mod_path);
+        RegisterSpriteFromName("Ringleader", Ringleader.ID, Core, _mod_path);
+        RegisterSpriteFromName("PoisonPen", PoisonPen.ID, Core, _mod_path);
+        RegisterSpriteFromName("Janitor", Janitor.ID, Core, _mod_path);
 
         // Register config file or images here.
     }
@@ -125,6 +127,8 @@ public class gvRolesMod : IDuperyPlugin
             Merfolk.roleValue = RegisterRole(Core, Merfolk.ID,new MerfolkFactory(), classification:RoleClassifications.UNDERLING,generic:false,docks:true);
             Conformist.roleValue = RegisterRole(Core, Conformist.ID, new ConformistFactory(), RoleClassifications.UNDERLING, true, false, false, false);
 	        Ringleader.roleValue = RegisterRole(Core, Ringleader.ID, new RingleaderFactory(), RoleClassifications.TRAITOR, true, false, false, false);
+            Janitor.roleValue = RegisterRole(Core, Janitor.ID, new JanitorFactory(), RoleClassifications.UNDERLING, generic: false, casino: true);
+            PoisonPen.roleValue = RegisterRole(Core, PoisonPen.ID, new PoisonPenFactory(), classification: RoleClassifications.UNDERLING);
 
 
 
