@@ -113,11 +113,11 @@ public class Riot : RoleData
 		}
 		foreach (RoleData roleData in _board.getRolesInPlay().Values)
 		{
-			if (roleData.getTrueClassification() == RoleClassifications.INNOCENT)
+			if (roleData.getVisualClassification() == RoleClassifications.INNOCENT)
 			{
 				roleData.setAlignment(Alignments.EVIL);
 			}
-			if (roleData.getTrueClassification() == RoleClassifications.UNDERLING)
+			if (roleData.getVisualClassification() == RoleClassifications.UNDERLING)
 			{
 				roleData.setAlignment(Alignments.GOOD);
 			}
