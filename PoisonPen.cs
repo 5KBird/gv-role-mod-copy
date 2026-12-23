@@ -15,7 +15,7 @@ namespace gvRolesMod;
 public class PoisonPen : RoleData
 {
     int target_address = -1;
-    public static ID ID { get; } = new ID("WingPlugin", "PoisonPen");
+    public static ID ID { get; } = new ID("gvRolesMod", "PoisonPen");
 
     public PoisonPen(Random _random) : base(_random) { }
 

@@ -15,7 +15,7 @@ namespace gvRolesMod;
 public class Janitor : ModdedCasinoRoleData
 {
     int chipsStolen = 0;
-    public static ID ID { get; } = new ID("WingPlugin", "Janitor");
+    public static ID ID { get; } = new ID("gvRolesMod", "Janitor");
 
     public Janitor(Random _random) : base(_random) { }
 
