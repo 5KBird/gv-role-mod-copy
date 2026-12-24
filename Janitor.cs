@@ -34,7 +34,7 @@ public class Janitor : ModdedCasinoRoleData
 
     public override string english_name => "Janitor";
 
-    public override string english_description => $"Whenever any {Keywords.ROLE.toString()} {TextHelper.dies}, I steal 2 {TextHelper.chips_with_link} from you. {TextHelper.iLieAndPretendSuspected}.";
+    public override string english_description => $"Whenever any {Keywords.ROLE.toString()} {TextHelper.dies}, I steal 5 {TextHelper.chips_with_link} from you. {TextHelper.iLieAndPretendSuspected}.";
 
     public override string credits => "Wingidon";
 
@@ -105,8 +105,8 @@ public class Janitor : ModdedCasinoRoleData
         {
             return _board;
         }
-        base.casino_case.spendChips(2);
-        chipsStolen += 2;
+        base.casino_case.spendChips(5);
+        chipsStolen += 5;
         return _board;
     }
 }
