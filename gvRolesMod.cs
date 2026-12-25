@@ -74,6 +74,9 @@ public class gvRolesMod : IDuperyPlugin
         RegisterSpriteFromName("Ringleader", Ringleader.ID, Core, _mod_path);
         RegisterSpriteFromName("PoisonPen", PoisonPen.ID, Core, _mod_path);
         RegisterSpriteFromName("Janitor", Janitor.ID, Core, _mod_path);
+		RegisterSpriteFromName("Shuffler", Shuffler.ID, Core, _mod_path);
+        RegisterSpriteFromName("Stacker", Stacker.ID, Core, _mod_path);
+        RegisterSpriteFromName("Minter", Minter.ID, Core, _mod_path);
 
         // Register config file or images here.
     }
@@ -129,7 +132,9 @@ public class gvRolesMod : IDuperyPlugin
 	        Ringleader.roleValue = RegisterRole(Core, Ringleader.ID, new RingleaderFactory(), RoleClassifications.TRAITOR, true, false, false, false);
             Janitor.roleValue = RegisterRole(Core, Janitor.ID, new JanitorFactory(), RoleClassifications.UNDERLING, generic: false, casino: true);
             PoisonPen.roleValue = RegisterRole(Core, PoisonPen.ID, new PoisonPenFactory(), classification: RoleClassifications.UNDERLING);
-
+            Shuffler.roleValue = RegisterRole(Core, Shuffler.ID, new ShufflerFactory(), RoleClassifications.INNOCENT, false, false, true, false);
+	        Stacker.roleValue = RegisterRole(Core, Stacker.ID, new StackerFactory(), RoleClassifications.TRAITOR, false, false, true, false);
+	        Minter.roleValue = RegisterRole(Core, Minter.ID, new MinterFactory(), RoleClassifications.INNOCENT, false, false, true, false);
 
 
 
