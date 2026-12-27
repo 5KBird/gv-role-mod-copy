@@ -92,7 +92,7 @@ public override string english_name
 	{
 		return new RoleGenerationConstraints(RoleGenerationMarkers.TAINTS, new List<AdvancedGenerationConstraint>
 		{
-			new InPlayRequireRoleGC(RoleGenerationMarkers.SELF_CONFIRM, 1, DisguiseConstraintType.NEVER_IGNORE, true),
+			new InPlayRequireRoleGC(RoleClassifications.INNOCENT,RoleGenerationMarkers.SELF_CONFIRM, 1,false, DisguiseConstraintType.NEVER_IGNORE, true),
 			new LeadRequireGC(new List<RoleClassifications>
 			{
 				RoleClassifications.INNOCENT

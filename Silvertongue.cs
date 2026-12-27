@@ -105,7 +105,7 @@ public class Silvertongue : RoleData
     // Has the same generation constraints as the Priest role.
     public override RoleGenerationConstraints getGenerationConstraints()
     {
-        return new RoleGenerationConstraints(RoleGenerationMarkers.SELF_CONFIRM, new List<AdvancedGenerationConstraint>
+        return new RoleGenerationConstraints(new List<AdvancedGenerationConstraint>
         {
             new SuspectRequireRoleGC(RoleGenerationMarkers.SELF_CONFIRM, 2, true)
         });

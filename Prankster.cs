@@ -245,6 +245,10 @@ public class Prankster : RoleData
 		{
 			RoleClassifications.UNDERLING
 		});
+		if (rolesInPlayOfClass.Count>1)
+		{
+			rolesInPlayOfClass.RemoveAll(_r=>_r.role==Hypnotist.roleValue);
+		}
 		if (rolesInPlayOfClass.Count == 0)
 		{
 			return _board;
