@@ -65,7 +65,7 @@ public class Trapper : RoleData
 			{
 				new ValueTuple<DescriptionType, string>(DescriptionType.LYING_OR_TAINTED, TextHelper.whenIAmLyingOrTainted + ", I " + Keywords.ANNOUNCE.toString() + " a random value between 2 and 6 that is incorrect."),
 				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"My ability searches for the highest number of {Keywords.STEPS.toString()} that the two {TextHelper.evilRoles} furthest from each other would need to take to reach each other."),
-				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"If I can't find enough {TextHelper.evilRoles} for my info, I announce \"Nothing stepped in my traps.\"")
+				new ValueTuple<DescriptionType, string>(DescriptionType.SPECIAL, $"If I can't find enough {TextHelper.evilRoles} for my info, I {Keywords.ANNOUNCE.toString()} \"Nothing stepped in my traps.\"")
 			};
 		}
 	}
